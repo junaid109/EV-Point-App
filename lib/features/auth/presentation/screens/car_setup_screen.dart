@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/services/storage_service.dart';
 import '../../../dashboard/presentation/screens/dashboard_screen.dart';
 
 class CarSetupScreen extends StatefulWidget {
@@ -22,17 +23,18 @@ class _CarSetupScreenState extends State<CarSetupScreen> {
     super.dispose();
   }
 
-  void _submit() {
+  void _submit() async {
     if (_formKey.currentState!.validate()) {
-      // Simulate API call
-      Future.delayed(const Duration(seconds: 1), () {
-        if (mounted) {
-           Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(builder: (context) => const DashboardScreen()),
-            (route) => false,
-          );
-        }
-      });
+      // Save data locally
+      final storage = StorageService();
+      await storage.saveCarDetails(_regController.text, _makeController.text);
+
+      if (mounted) {
+         Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (context) => const DashboardScreen()),
+          (route) => false,
+        );
+      }
     }
   }
 

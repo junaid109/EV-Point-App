@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../home/presentation/screens/home_screen.dart';
 import '../../../map/presentation/screens/map_screen.dart';
+import '../../../activity/presentation/screens/activity_history_screen.dart';
+import '../../../settings/presentation/screens/settings_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -16,8 +18,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   final List<Widget> _screens = [
     const HomeScreen(),
     const MapScreen(),
-    const Center(child: Text('Activity Log')),
-    const Center(child: Text('Settings')),
+    const ActivityHistoryScreen(),
+    const SettingsScreen(),
   ];
 
   @override

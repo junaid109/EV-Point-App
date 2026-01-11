@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/services/storage_service.dart';
 
 class SessionDetailsScreen extends StatefulWidget {
   const SessionDetailsScreen({super.key});
@@ -37,8 +38,20 @@ class _SessionDetailsScreenState extends State<SessionDetailsScreen>
     });
   }
 
-  void _stopCharging() {
+  void _stopCharging() async {
     setState(() => _isCharging = false);
+    
+    // Save Session
+    final session = ChargingSession(
+      date: DateTime.now(),
+      kwh: _kWh,
+      cost: _cost,
+      location: 'Home Charger', // Or dynamic if we passed it in
+    );
+    await StorageService().saveSession(session);
+
+    if (!mounted) return;
+
     // Navigate back or to receipt
     showDialog(
       context: context,

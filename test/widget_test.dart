@@ -19,7 +19,8 @@ void main() {
     // Note: Since we have animations, we might need to pump frames.
     await tester.pumpAndSettle();
 
-    expect(find.text('Good Evening,\nDriver'), findsOneWidget);
-    expect(find.text('Ready to Charge'), findsOneWidget);
+    // Verify 'Power Your Journey' is present (Welcome Screen).
+    expect(find.text('Power Your Journey'), findsOneWidget);
+    expect(find.text('Get Started'), findsOneWidget);
   });
 }
