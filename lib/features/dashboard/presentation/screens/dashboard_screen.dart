@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../home/presentation/screens/home_screen.dart';
+import '../../../map/presentation/screens/map_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -14,6 +15,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   final List<Widget> _screens = [
     const HomeScreen(),
+    const MapScreen(),
     const Center(child: Text('Activity Log')),
     const Center(child: Text('Settings')),
   ];
@@ -22,7 +24,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: IndexedStack( // Keeps state of pages
+        child: IndexedStack(
           index: _currentIndex,
           children: _screens,
         ),
@@ -38,6 +40,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
             BottomNavigationBarItem(
               icon: Icon(Icons.home_rounded),
               label: 'Home',
+            ),
+             BottomNavigationBarItem(
+              icon: Icon(Icons.map_rounded),
+              label: 'Map',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.history_rounded),
