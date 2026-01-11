@@ -47,7 +47,7 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
           MobileScanner(
             controller: controller,
             onDetect: _onDetect,
-            errorBuilder: (context, error, child) {
+            errorBuilder: (context, error) {
               return Container(
                 color: Colors.black,
                 child: Center(
@@ -162,14 +162,7 @@ class QrScannerOverlayShape extends ShapeBorder {
 
   @override
   Path getOuterPath(Rect rect, {TextDirection? textDirection}) {
-    Path _getRectPath(Rect rect, double width) {
-      return Path()
-        ..moveTo(rect.left + width, rect.top)
-        ..lineTo(rect.left + width, rect.bottom)
-        ..lineTo(rect.right - width, rect.bottom)
-        ..lineTo(rect.right - width, rect.top)
-        ..close();
-    }
+
 
     return Path()
       ..fillType = PathFillType.evenOdd
@@ -186,11 +179,8 @@ class QrScannerOverlayShape extends ShapeBorder {
   @override
   void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
     final width = rect.width;
-    final borderWidthSize = width / 2;
-    final height = rect.height;
-    final borderOffset = borderWidth / 2;
-    final _cutOutSize = cutOutSize;
-    final _radius = borderRadius;
+    final cutOutSizeVal = cutOutSize;
+    final radiusVal = borderRadius;
 
     final backgroundPaint = Paint()
       ..color = const Color.fromRGBO(0, 0, 0, 0.5) // Overlay darkening
@@ -203,15 +193,15 @@ class QrScannerOverlayShape extends ShapeBorder {
       
     final boxRect = Rect.fromCenter(
           center: rect.center,
-          width: _cutOutSize,
-          height: _cutOutSize,
+          width: cutOutSizeVal,
+          height: cutOutSizeVal,
     );
 
     canvas.drawPath(
       Path.combine(
         PathOperation.difference, 
         Path()..addRect(rect), 
-        Path()..addRRect(RRect.fromRectAndRadius(boxRect, Radius.circular(_radius)))
+        Path()..addRRect(RRect.fromRectAndRadius(boxRect, Radius.circular(radiusVal)))
       ), 
       backgroundPaint
     );
@@ -220,7 +210,7 @@ class QrScannerOverlayShape extends ShapeBorder {
     // (Simplified for brevity, usually we draw 4 corners)
     // For this context, a simple border rect is enough or standard scanner overlay package
     // But I'll draw a rect for now.
-    canvas.drawRRect(RRect.fromRectAndRadius(boxRect, Radius.circular(_radius)), borderPaint);
+    canvas.drawRRect(RRect.fromRectAndRadius(boxRect, Radius.circular(radiusVal)), borderPaint);
   }
   
   @override
