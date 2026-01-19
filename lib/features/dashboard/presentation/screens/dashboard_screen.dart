@@ -4,6 +4,7 @@ import '../../../home/presentation/screens/home_screen.dart';
 import '../../../map/presentation/screens/map_screen.dart';
 import '../../../activity/presentation/screens/activity_history_screen.dart';
 import '../../../settings/presentation/screens/settings_screen.dart';
+import '../../../smart_home/presentation/screens/smart_home_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -18,6 +19,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   final List<Widget> _screens = [
     const HomeScreen(),
     const MapScreen(),
+    const SmartHomeScreen(),
     const ActivityHistoryScreen(),
     const SettingsScreen(),
   ];
@@ -46,6 +48,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
              BottomNavigationBarItem(
               icon: Icon(Icons.map_rounded),
               label: 'Map',
+            ),
+             BottomNavigationBarItem(
+              icon: Icon(Icons.bolt_rounded),
+              label: 'Energy',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.history_rounded),

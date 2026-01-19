@@ -1,30 +1,32 @@
 # EV Point - Implementation Plan
 
-## Phase 1: Foundation & Architecture (Current Focus)
+## Phase 1: Foundation & Architecture (Completed)
 - [x] **Project Initialization**: Create Flutter app, set up Git, add README/LICENSE.
-- [ ] **Architecture Setup**: Implement a scalable folder structure (Feature-first or Clean Architecture).
-    - `lib/core` (constants, theme, utils)
-    - `lib/features` (auth, home, charging, settings)
-    - `lib/shared` (reusable components)
-- [ ] **Design System**: Define a premium aesthetics theme.
-    - Custom Color Palette (Eco-friendly greens, deep grays/blacks for premium feel).
-    - Typography (Modern sans-serif).
-    - ThemeConfig class.
-- [ ] **Navigation**: Set up a basic routing system (likely GoRouter or basic Navigator for now) and a Main Wrapper with Bottom Navigation.
+- [x] **Architecture Setup**: Implement a scalable folder structure.
+    - Implemented Feature-first structure (`lib/features/auth`, `map`, `charging`, etc.)
+- [x] **Design System**: Define a premium aesthetics theme.
+    - Implemented Dark Mode "Eco" theme with `AppColors` and `AppTheme`.
+- [x] **Navigation**: Set up a basic routing system.
+    - Implemented `DashboardScreen` with `IndexedStack`.
 
-## Phase 2: Core UX & Dashboard
-- [ ] **Home Screen**:
-    - "Active Charging" Card (Dynamic animations).
-    - "Recent Activity" Summary.
+## Phase 2: Core UX & Dashboard (Completed)
+- [x] **Home Screen**:
+    - "Active Charging" Card (Implemented with Glassmorphism).
     - Quick Actions (Charge Now, Schedule).
-- [ ] **Charging Feature**:
-    - Interactive charging session screen.
-    - Scheduling interface.
+- [x] **Charging Feature**:
+    - Interactive Charging Session screen (Real-time simulation).
+    - Map Integration with UK EV Points.
+    - QR Code Scanner Flow.
+    - Local Storage for Session History.
 
-## Phase 3: Advanced Features targeting Job Description
-- [ ] **Smart features**: Dummy integration placeholders for Solar/Smart Tariffs.
-- [ ] **Parity & Polish**: Micro-animations, Hero transitions, heavy UI polish.
+## Phase 3: Advanced Features targeting Job Description (Next Steps)
+- [ ] **Smart Home Energy**: 
+    - Solar & Grid visualization graph.
+    - "Smart Schedule" optimization toggle.
+- [ ] **Parity & Polish**: 
+    - Hero transitions between lists and details.
+    - Success/Confetti animations for finishing setup.
 
 ## Phase 4: Testing & CI/CD
-- [ ] Local tests setup.
-- [ ] CI workflow configuration.
+- [x] Local tests setup (Updated `widget_test.dart`).
+- [ ] CI workflow configuration (GitHub Actions).
