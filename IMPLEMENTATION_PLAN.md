@@ -20,13 +20,20 @@
     - Local Storage for Session History.
 
 ## Phase 3: Advanced Features targeting Job Description (Next Steps)
-- [ ] **Smart Home Energy**: 
+- [x] **Smart Home Energy**: 
     - Solar & Grid visualization graph.
     - "Smart Schedule" optimization toggle.
-- [ ] **Parity & Polish**: 
+- [x] **Parity & Polish**: 
     - Hero transitions between lists and details.
     - Success/Confetti animations for finishing setup.
 
 ## Phase 4: Testing & CI/CD
 - [x] Local tests setup (Updated `widget_test.dart`).
-- [ ] CI workflow configuration (GitHub Actions).
+- [x] CI workflow configuration (GitHub Actions).
+
+## Phase 5: Gamification & Engagement
+- [x] **Eco-Impact Visualization**:
+    - "EcoStats" Service to calculate CO2 savings.
+    - Dashboard "Green Leaf" widget with animated counter.
+    - "Trees Planted" equivalent display.
+    - Shareable "Green Streak" badges/modal.

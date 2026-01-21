@@ -53,15 +53,30 @@ class _SessionDetailsScreenState extends State<SessionDetailsScreen>
     if (!mounted) return;
 
     // Navigate back or to receipt
+    // Navigate back or to receipt
     showDialog(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.surface,
-        title: const Text('Session Complete', style: TextStyle(color: Colors.white)),
-        content: Text(
-          'Total Energy: ${_kWh.toStringAsFixed(1)} kWh\nTotal Cost: £${_cost.toStringAsFixed(2)}',
-          style: const TextStyle(color: Colors.white70),
+        title: Row(
+          children: [
+            const Icon(Icons.check_circle, color: AppColors.success, size: 30)
+              .animate()
+              .scale(duration: 400.ms, curve: Curves.elasticOut),
+            const SizedBox(width: 10),
+            const Text('Session Complete', style: TextStyle(color: Colors.white)),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+             Text(
+              'Total Energy: ${_kWh.toStringAsFixed(1)} kWh\nTotal Cost: £${_cost.toStringAsFixed(2)}',
+              style: const TextStyle(color: Colors.white70),
+            ).animate().fadeIn(delay: 200.ms),
+          ],
         ),
         actions: [
           TextButton(

@@ -17,7 +17,8 @@ void main() {
 
     // Verify 'Good Evening, Driver' is present.
     // Note: Since we have animations, we might need to pump frames.
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pump();
 
     // Verify 'Power Your Journey' is present (Welcome Screen).
     expect(find.text('Power Your Journey'), findsOneWidget);

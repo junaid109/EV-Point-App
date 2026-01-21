@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../charging/presentation/screens/scan_qr_screen.dart';
+import '../../../smart_home/presentation/screens/smart_home_screen.dart';
+import '../../../dashboard/presentation/screens/dashboard_screen.dart';
+import '../../../gamification/presentation/widgets/eco_impact_card.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -105,7 +109,11 @@ class HomeScreen extends StatelessWidget {
               child: _QuickActionCard(
                 icon: Icons.flash_on_rounded,
                 label: 'Charge Now',
-                onTap: () {},
+                onTap: () {
+                   Navigator.of(context).push(
+                    MaterialPageRoute(builder: (context) => const ScanQrScreen()),
+                  );
+                },
                 delay: 500,
               ),
             ),
@@ -114,12 +122,28 @@ class HomeScreen extends StatelessWidget {
               child: _QuickActionCard(
                 icon: Icons.schedule_rounded,
                 label: 'Schedule',
-                onTap: () {},
+                onTap: () {
+                  final dashboard = DashboardScreenState.of(context);
+                  if (dashboard != null) {
+                    dashboard.changeTab(2); // Switch to Energy tab
+                  } else {
+                    // Fallback if not in dashboard
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (context) => const SmartHomeScreen()),
+                    );
+                  }
+                },
                 delay: 600,
               ),
             ),
           ],
         ),
+
+        const SizedBox(height: 32),
+        
+        // Eco Impact
+        const EcoImpactCard(),
+
       ],
     );
   }
@@ -140,18 +164,17 @@ class _QuickActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 120,
-      decoration: BoxDecoration(
-        color: AppColors.surface,
+    return Material(
+      color: AppColors.surface,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.surfaceHighlight),
+        side: const BorderSide(color: AppColors.surfaceHighlight),
       ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(20),
+        child: SizedBox(
+          height: 120,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

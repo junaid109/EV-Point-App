@@ -10,10 +10,10 @@ class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
 
   @override
-  State<DashboardScreen> createState() => _DashboardScreenState();
+  State<DashboardScreen> createState() => DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> {
+class DashboardScreenState extends State<DashboardScreen> {
   int _currentIndex = 0;
 
   final List<Widget> _screens = [
@@ -23,6 +23,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
     const ActivityHistoryScreen(),
     const SettingsScreen(),
   ];
+
+  static DashboardScreenState? of(BuildContext context) {
+    return context.findAncestorStateOfType<DashboardScreenState>();
+  }
+
+  void changeTab(int index) {
+    setState(() {
+      _currentIndex = index;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

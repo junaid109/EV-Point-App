@@ -178,7 +178,7 @@ class QrScannerOverlayShape extends ShapeBorder {
 
   @override
   void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
-    final width = rect.width;
+
     final cutOutSizeVal = cutOutSize;
     final radiusVal = borderRadius;
 

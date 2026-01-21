@@ -3,6 +3,8 @@ import 'package:intl/intl.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/storage_service.dart';
 
+import 'session_summary_screen.dart';
+
 class ActivityHistoryScreen extends StatelessWidget {
   const ActivityHistoryScreen({super.key});
 
@@ -44,61 +46,75 @@ class ActivityHistoryScreen extends StatelessWidget {
             itemBuilder: (context, index) {
               final session = sessions[index];
               return Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: AppColors.primary.withValues(alpha: 0.1),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(Icons.ev_station, color: AppColors.primary),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => SessionSummaryScreen(session: session),
                       ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                    );
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Row(
+                      children: [
+                        Hero(
+                          tag: 'session_icon_${session.date.millisecondsSinceEpoch}',
+                          child: Container(
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: AppColors.primary.withValues(alpha: 0.1),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(Icons.ev_station, color: AppColors.primary),
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                session.location,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                DateFormat('MMM d, y • h:mm a').format(session.date),
+                                style: const TextStyle(
+                                  color: AppColors.textSecondary,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            Text(
-                              session.location,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              DateFormat('MMM d, y • h:mm a').format(session.date),
-                              style: const TextStyle(
-                                color: AppColors.textSecondary,
-                                fontSize: 12,
-                              ),
-                            ),
+                             Text(
+                               '- £${session.cost.toStringAsFixed(2)}',
+                               style: const TextStyle(
+                                 fontWeight: FontWeight.bold,
+                                 color: AppColors.textPrimary,
+                               ),
+                             ),
+                              Text(
+                               '${session.kwh.toStringAsFixed(1)} kWh',
+                               style: const TextStyle(
+                                 color: AppColors.textSecondary,
+                                 fontSize: 12,
+                               ),
+                             ),
                           ],
-                        ),
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                           Text(
-                             '- £${session.cost.toStringAsFixed(2)}',
-                             style: const TextStyle(
-                               fontWeight: FontWeight.bold,
-                               color: AppColors.textPrimary,
-                             ),
-                           ),
-                            Text(
-                             '${session.kwh.toStringAsFixed(1)} kWh',
-                             style: const TextStyle(
-                               color: AppColors.textSecondary,
-                               fontSize: 12,
-                             ),
-                           ),
-                        ],
-                      )
-                    ],
+                        )
+                      ],
+                    ),
                   ),
                 ),
               );
