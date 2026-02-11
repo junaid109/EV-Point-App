@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../auth/presentation/screens/welcome_screen.dart';
+import '../../../profile/presentation/screens/profile_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -44,16 +45,36 @@ class _SettingsScreenState extends State<SettingsScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           // Profile Section
-          const CircleAvatar(
-            radius: 40,
-            backgroundColor: AppColors.surfaceHighlight,
-            child: Icon(Icons.person, size: 40, color: AppColors.textSecondary),
-          ),
-          const SizedBox(height: 16),
-          const Center(
-            child: Text(
-              'Driver',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ProfileScreen()),
+              );
+            },
+            child: Column(
+              children: [
+                const CircleAvatar(
+                  radius: 40,
+                  backgroundColor: AppColors.surfaceHighlight,
+                  child: Icon(Icons.person, size: 40, color: AppColors.textSecondary),
+                ),
+                const SizedBox(height: 16),
+                const Center(
+                  child: Text(
+                    'Driver',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'View Profile',
+                  style: TextStyle(
+                    color: AppColors.primary,
+                    fontSize: 14,
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 32),
