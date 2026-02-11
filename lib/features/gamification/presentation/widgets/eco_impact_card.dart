@@ -13,7 +13,6 @@ class EcoImpactCard extends StatefulWidget {
 }
 
 class _EcoImpactCardState extends State<EcoImpactCard> {
-  final EcoService _ecoService = EcoService();
   int _trees = 0;
   double _co2Saved = 0;
 
@@ -35,8 +34,8 @@ class _EcoImpactCardState extends State<EcoImpactCard> {
     // Add some "history" to make it look good for new users
     if (totalKwh < 10) totalKwh += 1500; 
 
-    final saved = _ecoService.calculateCo2Saved(totalKwh);
-    final trees = _ecoService.calculateTreesSaved(saved);
+    final saved = EcoService.calculateCo2Saved(totalKwh);
+    final trees = EcoService.calculateTreesSaved(saved);
 
     setState(() {
       _co2Saved = saved;
@@ -96,7 +95,7 @@ class _EcoImpactCardState extends State<EcoImpactCard> {
                     const Icon(Icons.local_fire_department, color: AppColors.warning, size: 16),
                     const SizedBox(width: 4),
                     Text(
-                      '${_ecoService.getCurrentStreak()} Day Streak',
+                      '${EcoService.getCurrentStreak()} Day Streak',
                       style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
                     ),
                   ],
