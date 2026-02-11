@@ -5,6 +5,7 @@ import '../../../charging/presentation/screens/scan_qr_screen.dart';
 import '../../../smart_home/presentation/screens/smart_home_screen.dart';
 import '../../../dashboard/presentation/screens/dashboard_screen.dart';
 import '../../../gamification/presentation/widgets/eco_impact_card.dart';
+import '../../../../core/services/haptic_service.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -110,7 +111,8 @@ class HomeScreen extends StatelessWidget {
                 icon: Icons.flash_on_rounded,
                 label: 'Charge Now',
                 onTap: () {
-                   Navigator.of(context).push(
+                  HapticService.light();
+                  Navigator.of(context).push(
                     MaterialPageRoute(builder: (context) => const ScanQrScreen()),
                   );
                 },
@@ -123,6 +125,7 @@ class HomeScreen extends StatelessWidget {
                 icon: Icons.schedule_rounded,
                 label: 'Schedule',
                 onTap: () {
+                  HapticService.light();
                   final dashboard = DashboardScreenState.of(context);
                   if (dashboard != null) {
                     dashboard.changeTab(2); // Switch to Energy tab

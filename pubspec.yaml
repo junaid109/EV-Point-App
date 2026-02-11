@@ -43,6 +43,9 @@ dependencies:
   intl: ^0.20.2
   shared_preferences: ^2.5.3
   fl_chart: ^0.69.0
+  flutter_native_splash: ^2.4.0
+  shimmer: ^3.0.0
+  vibration: ^2.0.0
 
 dev_dependencies:
   flutter_test:

@@ -5,8 +5,34 @@ import '../../../../core/services/storage_service.dart';
 
 import 'session_summary_screen.dart';
 
-class ActivityHistoryScreen extends StatelessWidget {
+import '../../../../core/widgets/shimmer_loading.dart';
+
+class ActivityHistoryScreen extends StatefulWidget {
   const ActivityHistoryScreen({super.key});
+
+  @override
+  State<ActivityHistoryScreen> createState() => _ActivityHistoryScreenState();
+}
+
+class _ActivityHistoryScreenState extends State<ActivityHistoryScreen> {
+  Future<List<ChargingSession>>? _sessionsFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSessions();
+  }
+
+  void _loadSessions() {
+    setState(() {
+      _sessionsFuture = StorageService().getSessions();
+    });
+  }
+
+  Future<void> _refreshSessions() async {
+    await Future.delayed(const Duration(milliseconds: 500)); // Simulate network delay
+    _loadSessions();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,10 +42,14 @@ class ActivityHistoryScreen extends StatelessWidget {
         automaticallyImplyLeading: false,
       ),
       body: FutureBuilder<List<ChargingSession>>(
-        future: StorageService().getSessions(),
+        future: _sessionsFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
+            return ListView.builder(
+              padding: const EdgeInsets.all(16),
+              itemCount: 5,
+              itemBuilder: (context, index) => const ShimmerListItem(),
+            );
           }
           
           if (!snapshot.hasData || snapshot.data!.isEmpty) {
@@ -39,7 +69,10 @@ class ActivityHistoryScreen extends StatelessWidget {
           }
 
           final sessions = snapshot.data!;
-          return ListView.separated(
+          return RefreshIndicator(
+            onRefresh: _refreshSessions,
+            color: AppColors.primary,
+            child: ListView.separated(
             padding: const EdgeInsets.all(16),
             itemCount: sessions.length,
             separatorBuilder: (_, __) => const SizedBox(height: 12),
@@ -119,7 +152,8 @@ class ActivityHistoryScreen extends StatelessWidget {
                 ),
               );
             },
-          );
+          ),
+        );
         },
       ),
     );
